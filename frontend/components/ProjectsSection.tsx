@@ -11,8 +11,137 @@ import {
 export default function ProjectsSection() {
   const groups = [
     {
-      name: "AI & Statistics",
+      name: "Biostatistics & Clinical ML",
       projects: [
+        {
+          title: "TCGA Survival Service",
+          description:
+            "TCGA-BRCA survival prediction service (FastAPI + R): Cox PH on clinical covariates with held-out C-index 0.791 across five 70/30 splits, served live with conditional-IPCW conformal lower predictive bounds (91.21% coverage at 90% nominal). The honest headline is a null: the thesis gene signature adds nothing over clinical covariates (mean Delta C-index -0.0051).",
+          techStack: [
+            "Python",
+            "FastAPI",
+            "R",
+            "Cox PH",
+            "Conformal Prediction",
+          ],
+          githubLink: "https://github.com/nepalanurag/tcga-survival-service",
+          liveLink: "https://tcga-survival-service.vercel.app",
+          image:
+            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+        },
+        {
+          title: "Multi-Omic Feature Selection & permgrouplasso R Package",
+          description:
+            "M.S. thesis: permutation-assisted group lasso for multi-modal feature selection on TCGA-BRCA (n=737, RNA-seq + methylation). Held-out AUC 0.948, Jaccard selection stability 0.707, recovering ESR1/PGR/FOXA1/GATA3 in all 5 splits. Ships with the permgrouplasso R package (testthat tests, vignettes). First-author manuscript in preparation with Dr. Tao He.",
+          techStack: [
+            "R",
+            "TCGA",
+            "Feature Selection",
+            "Stability Analysis",
+            "testthat",
+          ],
+          githubLink: "https://github.com/nepalanurag/thesis-findings",
+          liveLink: "https://anurag-thesis.vercel.app/",
+          image:
+            "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+        },
+        {
+          title: "PPICT: Clinical Trial Covariate Adjustment",
+          description:
+            "Prediction-powered covariate adjustment for randomized clinical trials, with a prognostic score built by permutation-assisted group lasso. The tuned estimator held Type I error at alpha 0.05 across 8 scenarios (400 Monte Carlo replicates each), with 28.3% variance reduction in the good-score scenario.",
+          techStack: [
+            "Python",
+            "R",
+            "Clinical Trials",
+            "Prediction-Powered Inference",
+            "Monte Carlo",
+          ],
+          githubLink: "https://github.com/nepalanurag/ppict",
+          liveLink: "https://nepalanurag.github.io/ppict/",
+          image:
+            "https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+        },
+      ],
+    },
+    {
+      name: "Experimentation & Causal Inference",
+      projects: [
+        {
+          title: "Causal Attribution & Uplift Audit (Cross-Fitted DML)",
+          description:
+            "Cross-fitted double ML on the Hillstrom randomized email experiment (64,000 customers), validated against the ITT benchmark: +0.50pp conversion (95% CI 0.35 to 0.64). E-value 3.14, placebo and pseudo-outcome refutations near zero, and uplift targeting no better than random, reported as a null.",
+          techStack: [
+            "Python",
+            "Double ML",
+            "Causal Inference",
+            "AIPW",
+            "Randomized Experiment",
+          ],
+          githubLink: "https://github.com/nepalanurag/causal-email-marketing",
+          image:
+            "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+        },
+        {
+          title: "Experimentation & SRM Sensitivity Audit",
+          description:
+            "Randomized A/B test analysis (Cookie Cats, 90,189 players): the gate at level 40 vs 30 cut day-7 retention by 0.82pp (p = 0.002, bootstrap-confirmed). Power analysis (MDE 0.73pp, power 0.89), a pre-declared engagement guardrail, SRM check, and IPW sensitivity all supported the memo: do not ship.",
+          techStack: [
+            "Python",
+            "A/B Testing",
+            "Power Analysis",
+            "SRM",
+            "Bootstrap",
+          ],
+          githubLink: "https://github.com/nepalanurag/cookie-cats-ab-test",
+          image:
+            "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+        },
+        {
+          title: "Double Machine Learning for a Causal Effect",
+          description:
+            "Estimating the causal effect of 401(k) eligibility on household wealth with naive OLS, OLS with controls, propensity-score matching, and double machine learning with cross-fitting, each with honest 95% confidence intervals. DML landed closest to the true $8,000 effect; naive OLS overestimated it nearly eightfold.",
+          techStack: [
+            "Python",
+            "scikit-learn",
+            "Causal Inference",
+            "Econometrics",
+          ],
+          githubLink: "https://github.com/nepalanurag/causal-double-ml",
+          liveLink: "https://anurag-nepal-portfolio.vercel.app/ai-lab/causal-double-ml",
+          image:
+            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+        },
+      ],
+    },
+    {
+      name: "Data Systems & Evaluation",
+      projects: [
+        {
+          title: "E-Commerce Data Warehouse & Cohort Retention",
+          description:
+            "dbt + DuckDB star-schema warehouse over 99,441 Olist orders (8 source tables, 36 data tests, enforced contracts, CI). Cohort retention in SQL with window functions found only 3.12% of 96,096 customers ever reordered; month-1 retention 0.48%.",
+          techStack: ["SQL", "dbt", "DuckDB", "Tableau", "GitHub Actions"],
+          githubLink: "https://github.com/nepalanurag/olist-warehouse-retention",
+          liveLink:
+            "https://public.tableau.com/app/profile/anurag.nepal/viz/OlistCustomersAlmostNeverComeBackCohortRetentiondbtDuckDBwarehouse/Dashboard1",
+          image:
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+        },
+        {
+          title: "Kalshi Backtest Lab",
+          description:
+            "Market data pipeline and statistically rigorous backtesting of Kalshi BTC prediction-market strategies: 130M trades across 6,400 markets, exported to BigQuery, with DSR-validated signals and zero lookahead bias. Experiment tracking via SQLite run log, prompt hashes, and DVC data versioning.",
+          techStack: [
+            "Python",
+            "BigQuery",
+            "Backtesting",
+            "DVC",
+            "Experiment Tracking",
+          ],
+          githubLink: "https://github.com/nepalanurag/kalshi-backtest-lab",
+          image:
+            "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+        },
         {
           title: "Can an LLM Replace Human Annotators?",
           description:
@@ -27,7 +156,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/llm-annotator-reliability",
           liveLink: "https://anurag-nepal-portfolio.vercel.app/ai-lab/llm-annotator-reliability",
           image:
-            "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
         },
         {
           title: "RAG Evaluation Lab",
@@ -43,8 +172,13 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/rag-eval-lab",
           liveLink: "https://anurag-nepal-portfolio.vercel.app/ai-lab/rag-eval-lab",
           image:
-            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
         },
+      ],
+    },
+    {
+      name: "AI & Statistics",
+      projects: [
         {
           title: "Synthetic Data Tradeoffs",
           description:
@@ -62,21 +196,6 @@ export default function ProjectsSection() {
             "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
         },
         {
-          title: "Double Machine Learning for a Causal Effect",
-          description:
-            "Estimating the causal effect of 401(k) eligibility on household wealth with naive OLS, OLS with controls, propensity-score matching, and double machine learning with cross-fitting, each with honest 95% confidence intervals. DML landed closest to the true $8,000 effect; naive OLS overestimated it nearly eightfold.",
-          techStack: [
-            "Python",
-            "scikit-learn",
-            "Causal Inference",
-            "Econometrics",
-          ],
-          githubLink: "https://github.com/nepalanurag/causal-double-ml",
-          liveLink: "https://anurag-nepal-portfolio.vercel.app/ai-lab/causal-double-ml",
-          image:
-            "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
-        },
-        {
           title: "Honest Confidence Sets for LLM Answers",
           description:
             "I had a small open language model answer 416 MMLU questions and wrapped its outputs in split conformal prediction sets with a mathematical coverage guarantee. On 208 held-out questions the sets covered the truth 96.2% of the time at 90% nominal, with a mean set size under 3 of 4 options. The model's raw probabilities, thresholded naively, covered only 50.5%.",
@@ -88,9 +207,8 @@ export default function ProjectsSection() {
             "MMLU",
           ],
           githubLink: "https://github.com/nepalanurag/conformal-llm",
-          liveLink: "https://conformal-llm.vercel.app/",
           image:
-            "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8MHx8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
         },
         {
           title: "Stroke Prediction",
@@ -106,7 +224,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/stroke-prediction",
           liveLink: "https://nepalanurag.github.io/stroke-prediction/",
           image:
-            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8MHx8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
         },
         {
           title: "Premier League Match Prediction",
@@ -124,7 +242,7 @@ export default function ProjectsSection() {
           liveLink:
             "https://nepalanurag.github.io/premier-league-match-prediction/",
           image:
-            "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8MHx8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
         },
         {
           title: "Lasso Simulation Study",
@@ -134,7 +252,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/lasso-simulation-study",
           liveLink: "https://nepalanurag.github.io/lasso-simulation-study/",
           image:
-            "https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8MHx8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
         },
       ],
     },
@@ -193,60 +311,6 @@ export default function ProjectsSection() {
         },
       ],
     },
-    {
-      name: "Research",
-      projects: [
-        {
-          title: "Thesis Results: Multi-Modal Feature Selection",
-          description:
-            "My thesis work on permutation-assisted group lasso for multi-modal feature selection, with the TCGA-BRCA stability study: the adopted method reached Jaccard 0.680 and AUC 0.948, beating standard group lasso on stability. The site walks through the methods and results with interactive plots. Manuscript in preparation.",
-          techStack: [
-            "R",
-            "Plotly",
-            "TCGA",
-            "Feature Selection",
-            "Stability Analysis",
-          ],
-          githubLink: "https://github.com/nepalanurag/thesis-findings",
-          liveLink: "https://anurag-thesis.vercel.app/",
-          image:
-            "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
-        },
-      ],
-    },
-  ];
-
-  const moreProjects = [
-    {
-      title: "NBA Schedule Analysis",
-      description:
-        "NBA game and schedule data analyzed with R and the tidyverse. The source CSVs are proprietary, so the repo ships the analysis without them.",
-      githubLink: "https://github.com/nepalanurag/nba-schedule-analysis",
-      liveLink: "https://nepalanurag.github.io/nba-schedule-analysis/",
-      liveLabel: "Results",
-    },
-    {
-      title: "Housing Price Model",
-      description:
-        "A pipeline bake-off for house price modeling, comparing imputation strategies head to head.",
-      githubLink: "https://github.com/nepalanurag/housing-price-model",
-      liveLink: "https://nepalanurag.github.io/housing-price-model/",
-      liveLabel: "Results",
-    },
-    {
-      title: "Influenza Deaths Forecast",
-      description:
-        "Time series forecasting of influenza and pneumonia deaths.",
-      githubLink: "https://github.com/nepalanurag/influenza-deaths-forecast",
-      liveLink: "https://nepalanurag.github.io/influenza-deaths-forecast/",
-      liveLabel: "Results",
-    },
-    {
-      title: "Kalshi BTC 15m Bot",
-      description:
-        "A trading bot for Kalshi BTC 15-minute markets: RSI signals with a volatility-based strike picker. Paper trading only, no real orders.",
-      githubLink: "https://github.com/nepalanurag/kalshi-btc15m-bot",
-    },
   ];
 
   const ProjectCard = ({ project }: { project: any }) => (
@@ -288,13 +352,15 @@ export default function ProjectsSection() {
             <Github className="mr-2 h-4 w-4" />
             Code
           </Button>
-          <Button
-            className="flex-1 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white"
-            onClick={() => window.open(project.liveLink, "_blank")}
-          >
-            <ExternalLink className="mr-2 h-4 w-4" />
-            View Project
-          </Button>
+          {project.liveLink && (
+            <Button
+              className="flex-1 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white"
+              onClick={() => window.open(project.liveLink, "_blank")}
+            >
+              <ExternalLink className="mr-2 h-4 w-4" />
+              View Project
+            </Button>
+          )}
         </div>
       </CardContent>
     </Card>
@@ -311,8 +377,8 @@ export default function ProjectsSection() {
             Featured Projects
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto font-work-sans">
-            A collection of data science and machine learning projects that
-            showcase my skills in analytics, modeling, and problem-solving.
+            Biostatistics, experimentation, and data systems, grouped by
+            track. Every result is reported honestly, including the nulls.
           </p>
         </div>
 
@@ -334,52 +400,6 @@ export default function ProjectsSection() {
             </div>
           </div>
         ))}
-
-        <div id="projects-more-projects" className="scroll-mt-24">
-          <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-4 font-inter">
-            More projects
-          </h3>
-          <p className="text-gray-600 dark:text-gray-400 mb-8 font-work-sans">
-            More data work: studies, essays, and side analyses. Each one links to
-            the code and, where there is one, a results page or live demo.
-          </p>
-          <div className="grid md:grid-cols-2 gap-4">
-            {moreProjects.map((project, index) => (
-              <div
-                key={index}
-                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 flex flex-col"
-              >
-                <h4 className="text-lg font-bold text-gray-900 dark:text-white font-inter">
-                  {project.title}
-                </h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mt-1 mb-4 flex-1 font-work-sans">
-                  {project.description}
-                </p>
-                <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-gray-300 dark:border-gray-600"
-                    onClick={() => window.open(project.githubLink, "_blank")}
-                  >
-                    <Github className="mr-2 h-4 w-4" />
-                    Code
-                  </Button>
-                  {project.liveLink && (
-                    <Button
-                      size="sm"
-                      className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white"
-                      onClick={() => window.open(project.liveLink, "_blank")}
-                    >
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      {project.liveLabel}
-                    </Button>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
