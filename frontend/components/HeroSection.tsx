@@ -42,8 +42,8 @@ export default function HeroSection({ scrollToSection }: HeroSectionProps) {
             </span>{" "}
           </h1>
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-normal text-gray-700 dark:text-gray-300 mb-4 leading-relaxed font-work-sans">
-            Data Science Grad Student | Analytics-Driven Problem Solver | ML
-            Enthusiast
+            Statistical Data Scientist | Biostatistics &amp; Genomics |
+            Clinical ML &amp; Rigorous Experimentation
           </h2>
         </div>
 

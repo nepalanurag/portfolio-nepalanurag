@@ -33,7 +33,7 @@ export default function ExperienceSection() {
                     San Francisco State University
                   </p>
                   <p className="text-sm text-gray-500 dark:text-gray-500">
-                    Feb 2025 – Present
+                    Feb 2025 – May 2026
                   </p>
                 </div>
               </CardTitle>
@@ -97,24 +97,13 @@ export default function ExperienceSection() {
                     title: "Master's in Statistical Data Science",
                     subtitle: "San Francisco State University (2024-2026)",
                     details:
-                      "GPA: 4.0/4.0 | General Officer at Data Science Society",
+                      "GPA: 4.0/4.0 | Distinguished Graduate Award | General Officer at Data Science Society",
                   },
                   {
                     title: "Bachelor's in Computer Science & Engineering",
                     subtitle:
-                      "Nitte Meenakshi Institute of Technology, Bengaluru",
+                      "Nitte Meenakshi Institute of Technology, Bengaluru (2019-2023)",
                     details: "GPA: 9.34/10.0 | Ranked among Top 5 Graduates",
-                  },
-                  {
-                    title: "High School Diploma",
-                    subtitle: "Prasadi Academy",
-                    details:
-                      "Percentage: 85.5/100.0 | Ranked among Top 10 Graduates",
-                  },
-                  {
-                    title: "Secondary School",
-                    subtitle: "Saraswati Siksha Griha Higher Secondary School",
-                    details: "Percentage: 90/100.0 | Top Ranking in District",
                   },
                 ];
                 return (
