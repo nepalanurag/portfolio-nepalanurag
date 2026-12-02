@@ -1,13 +1,34 @@
 # Anurag Nepal — Portfolio
 
-> Data Scientist and researcher based in San Francisco. Portfolio of projects
-> and experience.
+> M.S. in Statistical Data Science, San Francisco State University (May 2026,
+> 4.0 GPA, Distinguished Graduate). Research Collaborator, Dept. of
+> Mathematics, SFSU (Jun 2026 – Present). Biostatistics and genomics, clinical
+> ML, and rigorous experimentation. Based in San Francisco.
 
 ## Portfolio
 
 - [Home](https://anurag-nepal-portfolio.vercel.app/): Projects, experience, about, contact.
+- [Resume](https://anurag-nepal-portfolio.vercel.app/Anurag_Nepal_Resume.pdf)
+
+## Flagship projects
+
+- [TCGA Survival Service](https://tcga-survival-service.vercel.app): TCGA-BRCA survival prediction (FastAPI + R). Cox PH, held-out C-index 0.791, IPCW conformal bounds. Honest null: the gene signature adds nothing over clinical covariates.
+- [Multi-Omic Feature Selection & permgrouplasso R Package](https://anurag-thesis.vercel.app): M.S. thesis, permutation-assisted group lasso on TCGA-BRCA (n=737). Held-out AUC 0.948, Jaccard stability 0.707.
+- [PPICT: Clinical Trial Covariate Adjustment](https://nepalanurag.github.io/ppict/): Prediction-powered covariate adjustment. Type I error held at alpha 0.05 across 8 scenarios, 28.3% variance reduction.
+- [E-Commerce Data Warehouse & Cohort Retention](https://public.tableau.com/app/profile/anurag.nepal/viz/OlistCustomersAlmostNeverComeBackCohortRetentiondbtDuckDBwarehouse/Dashboard1): dbt + DuckDB warehouse over 99,441 Olist orders, 36 data tests, CI. Only 3.12% of 96,096 customers ever reordered.
+- [Causal Attribution & Uplift Audit](https://github.com/nepalanurag/causal-email-marketing): Cross-fitted double ML on the Hillstrom experiment (64,000 customers). E-value 3.14; uplift targeting no better than random, reported as a null.
+- [Experimentation & SRM Sensitivity Audit](https://github.com/nepalanurag/cookie-cats-ab-test): Cookie Cats A/B test (90,189 players). Gate change cut day-7 retention 0.82pp; memo recommends do not ship.
+- [Kalshi Backtest Lab](https://github.com/nepalanurag/kalshi-backtest-lab): 130M trades across 6,400 markets in BigQuery, DSR-validated signals, DVC versioning.
+- [LLM Annotator Reliability Study](https://anurag-nepal-portfolio.vercel.app/ai-lab/llm-annotator-reliability/): 248 biomedical abstracts, 96.0% accuracy, Cohen's kappa 0.946.
+- [RAG Evaluation Lab](https://anurag-nepal-portfolio.vercel.app/ai-lab/rag-eval-lab/): 2x2x2 factorial RAG evaluation; honest null result.
+
+## Education
+
+- M.S. Statistical Data Science, San Francisco State University, 2024–2026, 4.0/4.0, Distinguished Graduate Award.
+- B.E. Computer Science & Engineering, Nitte Meenakshi Institute of Technology, Bengaluru, 2019–2023, 9.34/10.0, Top 5 Graduates.
 
 ## Contact
 
 - Email: nepalanurag72@gmail.com
 - GitHub: [https://github.com/nepalanurag](https://github.com/nepalanurag)
+- LinkedIn: [https://www.linkedin.com/in/anurag-nepal-1587a4191/](https://www.linkedin.com/in/anurag-nepal-1587a4191/)
