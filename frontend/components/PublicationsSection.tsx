@@ -1,4 +1,6 @@
-import { ExternalLink, Github, FileText, Presentation } from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, FileText, Presentation } from "lucide-react";
+import DetailModal from "./DetailModal";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -63,6 +65,7 @@ const publications = [
 ];
 
 export default function PublicationsSection() {
+  const [selected, setSelected] = useState<(typeof publications)[number] | null>(null);
   return (
     <section
       id="publications"
@@ -83,7 +86,13 @@ export default function PublicationsSection() {
           {publications.map((pub) => (
             <Card
               key={pub.title}
-              className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:shadow-2xl transition-all duration-500 overflow-hidden h-full flex flex-col"
+              className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:shadow-2xl transition-all duration-500 overflow-hidden h-full flex flex-col cursor-pointer"
+              onClick={() => setSelected(pub)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") setSelected(pub);
+              }}
             >
               <CardHeader className="pb-4">
                 <span className="inline-block self-start px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium rounded-full mb-4">
@@ -99,31 +108,59 @@ export default function PublicationsSection() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col">
-                <ul className="space-y-2 text-gray-700 dark:text-gray-300 leading-relaxed font-work-sans mb-6">
-                  {pub.details.map((detail) => (
-                    <li key={detail} className="flex gap-2">
-                      <span aria-hidden="true">•</span>
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-3 mt-auto">
-                  {pub.links.map((link) => (
-                    <Button
-                      key={link.label}
-                      variant="outline"
-                      className="border-gray-300 dark:border-gray-600"
-                      onClick={() => window.open(link.url, "_blank")}
-                    >
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      {link.label}
-                    </Button>
-                  ))}
-                </div>
+                <span className="text-sm font-medium text-blue-600 dark:text-blue-400 mt-auto">
+                  Click for full details →
+                </span>
               </CardContent>
             </Card>
           ))}
         </div>
+
+        <DetailModal
+          open={selected !== null}
+          onClose={() => setSelected(null)}
+          title={selected ? selected.title : "Publication details"}
+        >
+          {selected && (
+            <div>
+              <span className="inline-block px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium rounded-full mb-4">
+                {selected.status} · {selected.year}
+              </span>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 font-inter leading-tight">
+                {selected.title}
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed font-work-sans mb-6">
+                {selected.authors}
+                <br />
+                {selected.venue}
+              </p>
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-3 font-inter">
+                Results
+              </h4>
+              <ul className="space-y-2 text-gray-700 dark:text-gray-300 leading-relaxed font-work-sans mb-6">
+                {selected.details.map((detail) => (
+                  <li key={detail} className="flex gap-2">
+                    <span aria-hidden="true">•</span>
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-3">
+                {selected.links.map((link) => (
+                  <Button
+                    key={link.label}
+                    variant="outline"
+                    className="border-gray-300 dark:border-gray-600"
+                    onClick={() => window.open(link.url, "_blank")}
+                  >
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    {link.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
+        </DetailModal>
       </div>
     </section>
   );

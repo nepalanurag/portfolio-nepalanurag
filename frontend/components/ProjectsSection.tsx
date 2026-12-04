@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DetailModal from "./DetailModal";
 import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -451,13 +452,22 @@ export default function ProjectsSection() {
     "Data Systems & Evaluation",
   ];
   const [activeTrack, setActiveTrack] = useState("All");
+  const [selected, setSelected] = useState<any>(null);
   const visibleGroups =
     activeTrack === "All"
       ? groups
       : groups.filter((group) => group.name === activeTrack);
 
   const ProjectCard = ({ project }: { project: any }) => (
-    <Card className="group hover:shadow-2xl transition-all duration-500 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 overflow-hidden h-full">
+    <Card
+      className="group hover:shadow-2xl transition-all duration-500 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 overflow-hidden h-full cursor-pointer"
+      onClick={() => setSelected(project)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") setSelected(project);
+      }}
+    >
       <div className="relative overflow-hidden">
         <img
           src={project.image}
@@ -478,16 +488,6 @@ export default function ProjectsSection() {
         <CardDescription className="text-gray-600 dark:text-gray-400 leading-relaxed font-work-sans">
           {project.description}
         </CardDescription>
-        {project.details && (
-          <ul className="mt-4 space-y-2 text-gray-700 dark:text-gray-300 leading-relaxed font-work-sans text-sm">
-            {project.details.map((detail: string) => (
-              <li key={detail} className="flex gap-2">
-                <span aria-hidden="true">•</span>
-                <span>{detail}</span>
-              </li>
-            ))}
-          </ul>
-        )}
       </CardHeader>
 
       <CardContent className="flex-1 flex flex-col">
@@ -505,7 +505,7 @@ export default function ProjectsSection() {
           <Button
             variant="outline"
             className="flex-1 group-hover:bg-blue-600 group-hover:text-white dark:group-hover:bg-blue-500 transition-all duration-300 border-gray-300 dark:border-gray-600"
-            onClick={() => window.open(project.githubLink, "_blank")}
+            onClick={(e) => { e.stopPropagation(); window.open(project.githubLink, "_blank"); }}
           >
             <Github className="mr-2 h-4 w-4" />
             Code
@@ -513,7 +513,7 @@ export default function ProjectsSection() {
           {project.liveLink && (
             <Button
               className="flex-1 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white"
-              onClick={() => window.open(project.liveLink, "_blank")}
+              onClick={(e) => { e.stopPropagation(); window.open(project.liveLink, "_blank"); }}
             >
               <ExternalLink className="mr-2 h-4 w-4" />
               View Project
@@ -573,6 +573,77 @@ export default function ProjectsSection() {
             </div>
           </div>
         ))}
+
+        <DetailModal
+          open={selected !== null}
+          onClose={() => setSelected(null)}
+          title={selected ? selected.title : "Project details"}
+        >
+          {selected && (
+            <div>
+              <img
+                src={selected.image}
+                alt={selected.title}
+                className="w-full h-56 object-cover rounded-lg mb-6"
+              />
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 font-inter">
+                {selected.title}
+              </h3>
+              {selected.headline && (
+                <p className="text-base font-bold text-blue-700 dark:text-blue-300 mb-4 font-inter">
+                  {selected.headline}
+                </p>
+              )}
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed font-work-sans mb-6">
+                {selected.description}
+              </p>
+              {selected.details && (
+                <>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-3 font-inter">
+                    Results
+                  </h4>
+                  <ul className="space-y-2 text-gray-700 dark:text-gray-300 leading-relaxed font-work-sans mb-6">
+                    {selected.details.map((detail: string) => (
+                      <li key={detail} className="flex gap-2">
+                        <span aria-hidden="true">•</span>
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {selected.techStack.map((tech: string) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm rounded-full"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  className="flex-1 border-gray-300 dark:border-gray-600"
+                  onClick={() => window.open(selected.githubLink, "_blank")}
+                >
+                  <Github className="mr-2 h-4 w-4" />
+                  Code
+                </Button>
+                {selected.liveLink && (
+                  <Button
+                    className="flex-1 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white"
+                    onClick={() => window.open(selected.liveLink, "_blank")}
+                  >
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    View Project
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
+        </DetailModal>
       </div>
     </section>
   );
