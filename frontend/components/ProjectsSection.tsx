@@ -21,6 +21,17 @@ export default function ProjectsSection() {
             "Cox PH on clinical covariates: held-out C-index 0.791 across five 70/30 splits",
           "Honest null: the thesis gene signature adds nothing (mean Delta C-index -0.0051)",
           "Conditional-IPCW conformal bounds: 91.21% coverage at 90% nominal, 96.27% at 95%",
+                    ],
+          results: [
+            { metric: "Held-out C-index", value: "0.791", context: "Cox PH, clinical covariates, five 70/30 splits" },
+            { metric: "Gene signature Delta C-index", value: "-0.0051", context: "Mean across five splits; null result" },
+            { metric: "Conformal coverage", value: "91.21% / 96.27%", context: "At 90% / 95% nominal, 50 Monte Carlo splits" },
+            { metric: "5-year calibration", value: "0.8323 vs 0.8435", context: "Predicted vs observed, out-of-fold" },
+          ],
+          chart: [
+            { label: "C-index", value: 0.791 },
+            { label: "Coverage at 90%", value: 0.912 },
+            { label: "Coverage at 95%", value: 0.963 },
           ],
           headline: "C-index 0.791 · 91.21% conformal coverage · Honest null on gene lift",
           description:
@@ -43,6 +54,16 @@ export default function ProjectsSection() {
             "TCGA-BRCA (n=737): held-out AUC 0.948, 120.8 features on average, Jaccard stability 0.707",
           "Found and fixed a real bug: thesis-era SKAT weights were invalid for continuous data, replaced with Wald-z weights",
           "permgrouplasso R package: consensus groups, shrunk adaptive weights, stability selection",
+                    ],
+          results: [
+            { metric: "Held-out AUC", value: "0.948", context: "TCGA-BRCA, ER status, five splits" },
+            { metric: "Features selected", value: "120.8 on average", context: "SD 9.3, early fusion" },
+            { metric: "Selection stability", value: "Jaccard 0.707", context: "Five-split overlap" },
+            { metric: "PAM50 signature", value: "5/5 recovered", context: "Oncotype DX 5/5" },
+          ],
+          chart: [
+            { label: "AUC", value: 0.948 },
+            { label: "Jaccard stability", value: 0.707 },
           ],
           headline: "AUC 0.948 · Jaccard 0.707 · ESR1/PGR/FOXA1/GATA3 in 5/5 splits",
           description:
@@ -65,6 +86,12 @@ export default function ProjectsSection() {
             "Held Type I error at alpha 0.05 across 8 scenarios (400 Monte Carlo replicates each)",
           "28.3% variance reduction in the good-score scenario",
           "The L1 lasso adjustment failed the same test (0.0875) and is reported as such",
+                    ],
+          results: [
+            { metric: "Type I error", value: "Held at 0.05", context: "8 scenarios, 400 replicates each" },
+            { metric: "Highest observed rate", value: "0.0675", context: "Not a significant increase, p = 0.0726" },
+            { metric: "Variance reduction", value: "28.3%", context: "Interval width ratio 0.8469, good-score scenario" },
+            { metric: "L1 lasso adjustment", value: "0.0875, p = 0.0011", context: "Failed the same test" },
           ],
           headline: "Type I error held at 0.05 · 28.3% variance reduction",
           description:
@@ -92,6 +119,12 @@ export default function ProjectsSection() {
             "Hillstrom randomized experiment (64,000 customers): +0.50pp conversion (95% CI 0.35 to 0.64), +$0.60 spend per customer",
           "E-value 3.14; placebo and pseudo-outcome refutations near zero",
           "Uplift targeting no better than random, reported as a null",
+                    ],
+          results: [
+            { metric: "Conversion lift", value: "+0.50pp", context: "95% CI 0.35 to 0.64, any email vs no email" },
+            { metric: "Spend lift", value: "+$0.60", context: "Per customer emailed" },
+            { metric: "E-value", value: "3.14", context: "Unmeasured confounding" },
+            { metric: "Uplift targeting", value: "No better than random", context: "Qini / AUUC, reported as a null" },
           ],
           headline: "+0.50pp conversion · Uplift no better than random (null)",
           description:
@@ -113,6 +146,16 @@ export default function ProjectsSection() {
             "Cookie Cats (90,189 players): day-7 retention -0.82pp (p = 0.002), bootstrap-confirmed",
           "Power analysis: MDE 0.73pp, power 0.89; engagement guardrail showed no compensating gain",
           "SRM flagged the uneven arm split; IPW sensitivity left the estimate unchanged; memo: do not ship",
+                    ],
+          results: [
+            { metric: "Day-7 retention, gate 30", value: "19.02%", context: "90,189 players" },
+            { metric: "Day-7 retention, gate 40", value: "18.20%", context: "Difference -0.82pp, p = 0.002" },
+            { metric: "Minimum detectable effect", value: "0.73pp", context: "80% power; achieved power 0.89" },
+            { metric: "SRM check", value: "49.56 / 50.44 split", context: "p = 0.0086; IPW left estimate unchanged" },
+          ],
+          chart: [
+            { label: "Retention, gate 30", value: 0.19 },
+            { label: "Retention, gate 40", value: 0.182 },
           ],
           headline: "Day-7 retention -0.82pp · Do not ship",
           description:
@@ -134,6 +177,11 @@ export default function ProjectsSection() {
             "401(k) eligibility on household wealth: DML landed closest to the true $8,000 effect",
           "Naive OLS overestimated it nearly eightfold",
           "Compared naive OLS, OLS with controls, propensity-score matching, and cross-fitted DML",
+                    ],
+          results: [
+            { metric: "True effect", value: "$8,000", context: "401(k) eligibility on household wealth" },
+            { metric: "DML estimate", value: "Closest to $8,000", context: "Cross-fitted double ML" },
+            { metric: "Naive OLS", value: "Nearly 8x overestimate", context: "Without controls" },
           ],
           headline: "DML closest to the true $8,000 effect",
           description:
@@ -160,6 +208,18 @@ export default function ProjectsSection() {
             "dbt + DuckDB warehouse: 99,441 Olist orders, 8 source tables, 36 data tests, enforced contracts, CI",
           "Only 3.12% of 96,096 customers ever reordered; month-1 retention 0.48%",
           "Late first delivery repeated at 2.54% vs 3.13% on-time; review score was nearly flat",
+                    ],
+          results: [
+            { metric: "Orders", value: "99,441", context: "Olist, 8 source tables, 36 dbt tests" },
+            { metric: "Customers who ever reordered", value: "3.12%", context: "Of 96,096 customers" },
+            { metric: "Month-1 retention", value: "0.48%", context: "Cohort retention in SQL" },
+            { metric: "Repeat, late vs on-time delivery", value: "2.54% vs 3.13%", context: "Late delivery is the lever" },
+          ],
+          chart: [
+            { label: "Ever reordered", value: 0.031 },
+            { label: "Month-1 retention", value: 0.005 },
+            { label: "Repeat, late delivery", value: 0.025 },
+            { label: "Repeat, on-time", value: 0.031 },
           ],
           headline: "99,441 orders · 36 dbt tests · 3.12% repeat rate",
           description:
@@ -177,6 +237,16 @@ export default function ProjectsSection() {
             "Daily 06:00 PT refresh, refit per league, 10,000-run Monte Carlo season simulation",
           "Walk-forward validation: ensemble beats the naive baseline in all 5 leagues on log-loss, Brier, and accuracy",
           "Per-player anytime-scorer probabilities (1,272 scorer rows)",
+                    ],
+          results: [
+            { metric: "Ensemble accuracy", value: "51-54%", context: "Walk-forward, per league" },
+            { metric: "Naive baseline accuracy", value: "42-45%", context: "Ensemble beats it in all 5 leagues" },
+            { metric: "Ensemble log-loss", value: "0.971-1.000", context: "Baseline 1.068-1.081" },
+            { metric: "Ensemble Brier", value: "0.577-0.597", context: "Baseline 0.646-0.655" },
+          ],
+          chart: [
+            { label: "Ensemble accuracy", value: 0.525 },
+            { label: "Baseline accuracy", value: 0.435 },
           ],
           headline: "Beats naive baseline in all 5 leagues · Daily 06:00 PT refresh",
           description:
@@ -199,6 +269,11 @@ export default function ProjectsSection() {
             "130M trades across 6,400 markets, exported to BigQuery",
           "DSR-validated signals with zero lookahead bias",
           "Experiment tracking: SQLite run log, prompt hashes, DVC data versioning",
+                    ],
+          results: [
+            { metric: "Trades processed", value: "130M", context: "Across 6,400 markets" },
+            { metric: "Lookahead bias", value: "Zero", context: "DSR-validated signals" },
+            { metric: "Tracking", value: "SQLite run log", context: "Prompt hashes, DVC versioning" },
           ],
           headline: "130M trades · 6,400 markets · DSR-validated signals",
           description:
@@ -220,6 +295,16 @@ export default function ProjectsSection() {
             "248 biomedical abstracts: 96.0% accuracy (95% CI 92.7 to 97.8), Cohen's kappa 0.946",
           "$0.21 per 1,000 annotations vs about $250 per 1,000 for human labeling",
           "McNemar's test found no detectable difference vs a TF-IDF + logistic baseline (p = 0.508)",
+                    ],
+          results: [
+            { metric: "Accuracy", value: "96.0%", context: "95% CI 92.7 to 97.8, 248 abstracts" },
+            { metric: "Cohen's kappa", value: "0.946", context: "Chance-corrected agreement" },
+            { metric: "Calibration error", value: "0.017", context: "Well calibrated" },
+            { metric: "Cost", value: "$0.21 per 1,000", context: "Vs about $250 per 1,000 human" },
+          ],
+          chart: [
+            { label: "Accuracy", value: 0.96 },
+            { label: "Cohen's kappa", value: 0.946 },
           ],
           headline: "96.0% accuracy · Kappa 0.946 · $0.21 per 1,000",
           description:
@@ -242,6 +327,16 @@ export default function ProjectsSection() {
             "2x2x2 factorial over 579 PubMed abstracts, 40 questions, fully within-subjects",
           "Retrieval near ceiling in all conditions (recall@k 0.850 to 0.975)",
           "Query rewriting hurt recall by about 6 points; answer faithfulness 0.993",
+                    ],
+          results: [
+            { metric: "Recall@k", value: "0.850 to 0.975", context: "Near ceiling in all 8 conditions" },
+            { metric: "Query rewriting effect", value: "-6 points recall", context: "Largest effect in the factorial" },
+            { metric: "Answer faithfulness", value: "0.993", context: "Over 76 judged answers" },
+          ],
+          chart: [
+            { label: "Recall, low", value: 0.85 },
+            { label: "Recall, high", value: 0.975 },
+            { label: "Faithfulness", value: 0.993 },
           ],
           headline: "Honest null: no factor significant · Query rewriting hurt recall",
           description:
@@ -269,6 +364,15 @@ export default function ProjectsSection() {
             "Gaussian copula nearly matched training on real data (random forest AUC 0.982 vs 0.985)",
           "LLM row synthesis lost more signal",
           "Membership-inference attacks stayed near chance for both",
+                    ],
+          results: [
+            { metric: "Random forest AUC, real data", value: "0.985", context: "Training baseline" },
+            { metric: "Random forest AUC, copula", value: "0.982", context: "Nearly matched real data" },
+            { metric: "Membership inference", value: "Near chance", context: "For both synthesis methods" },
+          ],
+          chart: [
+            { label: "AUC, real data", value: 0.985 },
+            { label: "AUC, copula", value: 0.982 },
           ],
           headline: "Copula AUC 0.982 vs 0.985 on real data",
           description:
@@ -291,6 +395,15 @@ export default function ProjectsSection() {
             "416 MMLU questions: split conformal sets covered the truth 96.2% of the time at 90% nominal on 208 held-out questions",
           "Mean set size under 3 of 4 options",
           "Naive thresholded probabilities covered only 50.5%",
+                    ],
+          results: [
+            { metric: "Coverage", value: "96.2%", context: "At 90% nominal, 208 held-out MMLU questions" },
+            { metric: "Mean set size", value: "Under 3", context: "Of 4 options" },
+            { metric: "Naive threshold coverage", value: "50.5%", context: "Thresholded probabilities fail" },
+          ],
+          chart: [
+            { label: "Split conformal", value: 0.962 },
+            { label: "Naive threshold", value: 0.505 },
           ],
           headline: "96.2% coverage at 90% nominal · Mean set size under 3",
           description:
@@ -312,6 +425,12 @@ export default function ProjectsSection() {
             "5,110 patient records, eight models, four preprocessing scenarios",
           "Plain logistic regression won on AUC (0.842) and calibration",
           "Default 0.5 threshold catches almost no strokes (recall 0.02); 0.125 gives the best trade-off",
+                    ],
+          results: [
+            { metric: "Best AUC", value: "0.842", context: "Plain logistic regression" },
+            { metric: "Recall at 0.5 threshold", value: "0.02", context: "Catches almost no strokes" },
+            { metric: "Best threshold", value: "0.125", context: "Best recall trade-off" },
+            { metric: "Top feature", value: "Age", context: "Dominates every model" },
           ],
           headline: "Logistic AUC 0.842 · Best calibration",
           description:
@@ -334,6 +453,11 @@ export default function ProjectsSection() {
             "Three seasons (1,130 matches): rolling form, venue splits, travel fatigue features",
           "Signal holds across seasons and beats always-home",
           "Travel fatigue features add noise: dropping them helps",
+                    ],
+          results: [
+            { metric: "Matches", value: "1,130", context: "Three seasons" },
+            { metric: "Signal", value: "Holds across seasons", context: "Beats always-home baseline" },
+            { metric: "Travel fatigue", value: "Adds noise", context: "Dropping it helps" },
           ],
           headline: "Signal holds across seasons · Beats always-home",
           description:
@@ -358,6 +482,11 @@ export default function ProjectsSection() {
             "Grid over sample sizes, dimensions, signal strengths, and correlations, 100 replications per setting",
           "Strongest setting: lambda.1se cuts FPR to 0.021 vs 0.109 and lifts exact recovery to 20% vs 1%",
           "Diabetes set: lambda.1se keeps 4 predictors, selected in over 94% of bootstraps",
+                    ],
+          results: [
+            { metric: "FPR, lambda.1se", value: "0.021", context: "Strongest setting, vs 0.109 for lambda.min" },
+            { metric: "Exact recovery, lambda.1se", value: "20%", context: "Vs 1% for lambda.min" },
+            { metric: "Diabetes set", value: "4 predictors kept", context: "Selected in over 94% of bootstraps" },
           ],
           headline: "1se rule keeps predictors in over 94% of bootstraps",
           description:
@@ -379,6 +508,19 @@ export default function ProjectsSection() {
             "NIH malaria cell set (27,558 images): 93.2% accuracy, AUC 0.958",
           "In-browser demo with test-time augmentation and a confidence interval per prediction",
           "Honesty note: full-set metrics, an upper bound, since no train/test split is recorded",
+                    ],
+          results: [
+            { metric: "Accuracy", value: "0.932", context: "95% CI 0.929 to 0.935, NIH set" },
+            { metric: "F1", value: "0.932", context: "AUC 0.958" },
+            { metric: "Sensitivity / specificity", value: "0.929 / 0.935", context: "27,558 cell images" },
+            { metric: "Caveat", value: "Full-set metrics", context: "No train/test split recorded; upper bound" },
+          ],
+          chart: [
+            { label: "Accuracy", value: 0.932 },
+            { label: "F1", value: 0.932 },
+            { label: "AUC", value: 0.958 },
+            { label: "Sensitivity", value: 0.929 },
+            { label: "Specificity", value: 0.935 },
           ],
           headline: "93.2% accuracy · AUC 0.958",
           description:
@@ -402,6 +544,15 @@ export default function ProjectsSection() {
             "Classical pipeline: Hounsfield Unit thresholding plus ITK morphology, not deep learning",
           "Validated against radiologist annotations: Dice 0.71, IoU 0.55",
           "Per-image processing cut from 5 min to 2 min",
+                    ],
+          results: [
+            { metric: "Dice", value: "0.71", context: "Vs radiologist annotations, 142 slices" },
+            { metric: "IoU", value: "0.55", context: "TCIA MIDRC-RICORD-1A" },
+            { metric: "Processing time", value: "5 min to 2 min", context: "Per image, optimized pipeline" },
+          ],
+          chart: [
+            { label: "Dice", value: 0.71 },
+            { label: "IoU", value: 0.55 },
           ],
           headline: "Interpretable segmentation · Wilson 95% intervals",
           description:
@@ -425,6 +576,17 @@ export default function ProjectsSection() {
             "MIT-BIH (109,446 beats): CNN 98.7% 5-class on a random 70/30 split",
           "Grouped cross-validation by patient record: 87.0%, showing how patient leakage inflates results",
           "In-browser demo with temperature-scaled confidence",
+                    ],
+          results: [
+            { metric: "CNN, random split", value: "98.7% 5-class", context: "99.5% binary, ROC AUC 0.986" },
+            { metric: "CNN, grouped by patient", value: "87.0%", context: "5-fold GroupKFold; the honest headline" },
+            { metric: "ANN / KNN", value: "98.1% / 97.5%", context: "Random split, inflated by leakage" },
+          ],
+          chart: [
+            { label: "CNN, random split", value: 0.987 },
+            { label: "CNN, grouped CV", value: 0.87 },
+            { label: "ANN", value: 0.981 },
+            { label: "KNN", value: 0.975 },
           ],
           headline: "98.8% shipped split · 87.0% grouped CV, leakage shown",
           description:
@@ -610,6 +772,56 @@ export default function ProjectsSection() {
                       </li>
                     ))}
                   </ul>
+                </>
+              )}
+              {selected.results && (
+                <>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-3 font-inter">
+                    Results table
+                  </h4>
+                  <div className="overflow-x-auto mb-6">
+                    <table className="w-full text-sm text-left text-gray-700 dark:text-gray-300">
+                      <thead>
+                        <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400">
+                          <th className="py-2 pr-4 font-medium">Metric</th>
+                          <th className="py-2 pr-4 font-medium">Value</th>
+                          <th className="py-2 font-medium">Context</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {selected.results.map((row: any) => (
+                          <tr key={row.metric} className="border-b border-gray-100 dark:border-gray-700/50 align-top">
+                            <td className="py-2 pr-4 font-medium text-gray-900 dark:text-white">{row.metric}</td>
+                            <td className="py-2 pr-4 font-bold whitespace-nowrap">{row.value}</td>
+                            <td className="py-2">{row.context}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
+              {selected.chart && (
+                <>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-3 font-inter">
+                    At a glance
+                  </h4>
+                  <div className="space-y-3 mb-6">
+                    {selected.chart.map((bar: any) => (
+                      <div key={bar.label}>
+                        <div className="flex justify-between text-sm text-gray-700 dark:text-gray-300 mb-1">
+                          <span>{bar.label}</span>
+                          <span className="font-bold">{(bar.value * 100).toFixed(1)}%</span>
+                        </div>
+                        <div className="h-3 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
+                            style={{ width: `${Math.min(100, bar.value * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </>
               )}
               <div className="flex flex-wrap gap-2 mb-6">

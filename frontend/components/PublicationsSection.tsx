@@ -23,6 +23,15 @@ const publications = [
       "Recovers ESR1/PGR/FOXA1/GATA3 in all 5 splits, enriched for PAM50 and Oncotype DX signatures",
       "Ships with the permgrouplasso R package (testthat tests, vignettes)",
     ],
+    results: [
+      { metric: "Held-out AUC", value: "0.948", context: "TCGA-BRCA, ER status, five splits" },
+      { metric: "Features selected", value: "120.8 on average", context: "SD 9.3, early fusion" },
+      { metric: "Selection stability", value: "Jaccard 0.707", context: "Five-split overlap" },
+    ],
+    chart: [
+      { label: "AUC", value: 0.948 },
+      { label: "Jaccard stability", value: 0.707 },
+    ],
     links: [
       { label: "R Package", url: "https://github.com/nepalanurag/thesis-findings" },
       { label: "Thesis Site", url: "https://anurag-thesis.vercel.app/" },
@@ -39,6 +48,19 @@ const publications = [
       "NIH malaria cell image set (27,558 images: 13,779 parasitized, 13,779 uninfected): accuracy 0.932 (95% CI 0.929 to 0.935), F1 0.932, AUC 0.958",
       "Systematic hyperparameter tuning, bootstrap CIs (2,000 resamples)",
       "Honesty note: the repo records no train/test split, so these are full-set metrics, an upper bound on held-out performance",
+    ],
+    results: [
+      { metric: "Accuracy", value: "0.932", context: "95% CI 0.929 to 0.935, NIH set" },
+      { metric: "F1", value: "0.932", context: "AUC 0.958" },
+      { metric: "Sensitivity / specificity", value: "0.929 / 0.935", context: "27,558 cell images" },
+      { metric: "Caveat", value: "Full-set metrics", context: "No train/test split recorded; upper bound" },
+    ],
+    chart: [
+      { label: "Accuracy", value: 0.932 },
+      { label: "F1", value: 0.932 },
+      { label: "AUC", value: 0.958 },
+      { label: "Sensitivity", value: 0.929 },
+      { label: "Specificity", value: 0.935 },
     ],
     links: [
       { label: "DOI", url: "https://doi.org/10.1007/978-981-99-7622-5_19" },
@@ -57,6 +79,12 @@ const publications = [
       "Applied permutation-assisted group lasso feature selection to simulated T-cell receptor gene data",
       "Reviewed and synthesized Random Forests, Boruta, and variable importance testing from the literature",
       "Implemented the methods as validated R code for biological datasets",
+    ],
+    results: [
+      { metric: "Role", value: "Sole researcher", context: "Presented the findings" },
+      { metric: "PI", value: "Dr. Tao He", context: "SFSU, Dept. of Mathematics" },
+      { metric: "Collaborator", value: "Dr. Li Zhang", context: "UCSF" },
+      { metric: "Data", value: "Simulated TCR genes", context: "Feature selection and classification" },
     ],
     links: [
       { label: "Thesis Findings", url: "https://github.com/nepalanurag/thesis-findings" },
@@ -145,6 +173,56 @@ export default function PublicationsSection() {
                   </li>
                 ))}
               </ul>
+              {selected.results && (
+                <>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-3 font-inter">
+                    Results table
+                  </h4>
+                  <div className="overflow-x-auto mb-6">
+                    <table className="w-full text-sm text-left text-gray-700 dark:text-gray-300">
+                      <thead>
+                        <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400">
+                          <th className="py-2 pr-4 font-medium">Metric</th>
+                          <th className="py-2 pr-4 font-medium">Value</th>
+                          <th className="py-2 font-medium">Context</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {selected.results.map((row: any) => (
+                          <tr key={row.metric} className="border-b border-gray-100 dark:border-gray-700/50 align-top">
+                            <td className="py-2 pr-4 font-medium text-gray-900 dark:text-white">{row.metric}</td>
+                            <td className="py-2 pr-4 font-bold whitespace-nowrap">{row.value}</td>
+                            <td className="py-2">{row.context}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
+              {selected.chart && (
+                <>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-3 font-inter">
+                    At a glance
+                  </h4>
+                  <div className="space-y-3 mb-6">
+                    {selected.chart.map((bar: any) => (
+                      <div key={bar.label}>
+                        <div className="flex justify-between text-sm text-gray-700 dark:text-gray-300 mb-1">
+                          <span>{bar.label}</span>
+                          <span className="font-bold">{(bar.value * 100).toFixed(1)}%</span>
+                        </div>
+                        <div className="h-3 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
+                            style={{ width: `${Math.min(100, bar.value * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
               <div className="flex flex-wrap gap-3">
                 {selected.links.map((link) => (
                   <Button
