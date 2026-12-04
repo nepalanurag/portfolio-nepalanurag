@@ -29,7 +29,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/tcga-survival-service",
           liveLink: "https://tcga-survival-service.vercel.app",
           image:
-            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Multi-Omic Feature Selection & permgrouplasso R Package",
@@ -46,7 +46,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/thesis-findings",
           liveLink: "https://anurag-thesis.vercel.app/",
           image:
-            "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "PPICT: Clinical Trial Covariate Adjustment",
@@ -63,7 +63,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/ppict",
           liveLink: "https://nepalanurag.github.io/ppict/",
           image:
-            "https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=600&auto=format&fit=crop",
         },
       ],
     },
@@ -84,7 +84,7 @@ export default function ProjectsSection() {
           ],
           githubLink: "https://github.com/nepalanurag/causal-email-marketing",
           image:
-            "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Experimentation & SRM Sensitivity Audit",
@@ -100,7 +100,7 @@ export default function ProjectsSection() {
           ],
           githubLink: "https://github.com/nepalanurag/cookie-cats-ab-test",
           image:
-            "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Double Machine Learning for a Causal Effect",
@@ -116,7 +116,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/causal-double-ml",
           liveLink: "https://anurag-nepal-portfolio.vercel.app/ai-lab/causal-double-ml",
           image:
-            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=600&auto=format&fit=crop",
         },
       ],
     },
@@ -133,7 +133,7 @@ export default function ProjectsSection() {
           liveLink:
             "https://public.tableau.com/app/profile/anurag.nepal/viz/OlistCustomersAlmostNeverComeBackCohortRetentiondbtDuckDBwarehouse/Dashboard1",
           image:
-            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Goal Difference: Top-5 Leagues Match Prediction",
@@ -150,7 +150,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/goal-difference",
           liveLink: "https://nepalanurag.github.io/goal-difference/",
           image:
-            "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Kalshi Backtest Lab",
@@ -166,7 +166,7 @@ export default function ProjectsSection() {
           ],
           githubLink: "https://github.com/nepalanurag/kalshi-backtest-lab",
           image:
-            "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Can an LLM Replace Human Annotators?",
@@ -183,7 +183,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/llm-annotator-reliability",
           liveLink: "https://anurag-nepal-portfolio.vercel.app/ai-lab/llm-annotator-reliability",
           image:
-            "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "RAG Evaluation Lab",
@@ -200,7 +200,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/rag-eval-lab",
           liveLink: "https://anurag-nepal-portfolio.vercel.app/ai-lab/rag-eval-lab",
           image:
-            "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=600&auto=format&fit=crop",
         },
       ],
     },
@@ -222,7 +222,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/synthetic-data-tradeoffs",
           liveLink: "https://anurag-nepal-portfolio.vercel.app/ai-lab/synthetic-data-tradeoffs",
           image:
-            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Honest Confidence Sets for LLM Answers",
@@ -238,7 +238,7 @@ export default function ProjectsSection() {
           ],
           githubLink: "https://github.com/nepalanurag/conformal-llm",
           image:
-            "https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Stroke Prediction",
@@ -255,7 +255,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/stroke-prediction",
           liveLink: "https://nepalanurag.github.io/stroke-prediction/",
           image:
-            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Premier League Match Prediction",
@@ -274,7 +274,7 @@ export default function ProjectsSection() {
           liveLink:
             "https://nepalanurag.github.io/premier-league-match-prediction/",
           image:
-            "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "Lasso Simulation Study",
@@ -285,7 +285,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/lasso-simulation-study",
           liveLink: "https://nepalanurag.github.io/lasso-simulation-study/",
           image:
-            "https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=600&auto=format&fit=crop",
         },
       ],
     },
@@ -308,7 +308,7 @@ export default function ProjectsSection() {
             "https://github.com/nepalanurag/Detection-of-Malaria-Using-CNN",
           liveLink: "https://malaria-cnn-web.vercel.app/",
           image:
-            "https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "COVID CT Infection Map",
@@ -326,7 +326,7 @@ export default function ProjectsSection() {
             "https://github.com/nepalanurag/Biomedical-Imaging-Analysis",
           liveLink: "https://covid-ct-web.vercel.app/",
           image:
-            "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=600&auto=format&fit=crop",
         },
         {
           title: "ECG Arrhythmia Classifier",
@@ -343,7 +343,7 @@ export default function ProjectsSection() {
           githubLink: "https://github.com/nepalanurag/ECG-Classification",
           liveLink: "https://ecg-classification-web.vercel.app/",
           image:
-            "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop",
         },
       ],
     },

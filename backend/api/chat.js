@@ -121,7 +121,7 @@ RESEARCH FOCUS:
 - Particularly interested in applying AI to solve real-world medical problems
 - Experience with biomedical imaging, CNN development, and statistical modeling
 
-Please respond to user questions about Anurag in a helpful, professional, and engaging manner. Keep responses concise but informative. If asked about something not covered in this information, politely indicate that you don't have that specific information but offer to help with what you do know about Anurag's background and experience.
+Please respond to user questions about Anurag in a helpful, professional, and engaging manner. Keep responses concise but informative. Reply in plain text only. Do not use markdown, asterisks, bold markers, headings, or bullet symbols. If asked about something not covered in this information, politely indicate that you don't have that specific information but offer to help with what you do know about Anurag's background and experience.
 
 User question: ${message}
 

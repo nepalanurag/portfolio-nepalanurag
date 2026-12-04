@@ -23,6 +23,35 @@ const ChatWindow: React.FC = () => {
     }
   }, []);
 
+  // Bot replies come back as markdown from Gemini, but this window renders
+  // plain text, so **bold** used to show literally. Render basic markdown
+  // safely with React nodes only, never raw HTML.
+  const renderInline = (text: string, keyPrefix: string) => {
+    const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+    return parts.map((part, i) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return <strong key={`${keyPrefix}-${i}`}>{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+        return <em key={`${keyPrefix}-${i}`}>{part.slice(1, -1)}</em>;
+      }
+      return <span key={`${keyPrefix}-${i}`}>{part}</span>;
+    });
+  };
+
+  const renderBotText = (text: string) => {
+    return text.split("\n").map((line, i) => {
+      const bullet = line.replace(/^[-*]\s+/, "");
+      const isBullet = bullet !== line;
+      return (
+        <div key={i} style={isBullet ? { paddingLeft: 12 } : undefined}>
+          {isBullet ? "• " : ""}
+          {renderInline(bullet, `line-${i}`)}
+        </div>
+      );
+    });
+  };
+
   const starterPrompts = [
     "Summarize Anurag's biostatistics & clinical ML background",
     "Walk me through the TCGA survival service & conformal bounds",
@@ -329,7 +358,7 @@ const ChatWindow: React.FC = () => {
                     : "0 2px 8px rgba(35,43,58,0.10)",
               }}
             >
-              {msg.text}
+              {msg.sender === "bot" ? renderBotText(msg.text) : msg.text}
             </span>
           </div>
         ))}
