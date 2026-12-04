@@ -181,32 +181,6 @@ export default function ExperienceSection() {
             </CardContent>
           </Card>
         </div>
-
-        <div className="max-w-5xl mx-auto mt-12">
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 font-inter">
-            Publications &amp; Presentations
-          </h3>
-          <ul className="space-y-4 text-gray-700 dark:text-gray-300 font-work-sans">
-            <li>
-              Manuscript in preparation: &ldquo;Stable Multi-Omic Feature
-              Selection via Permutation-Assisted Group Lasso&rdquo; (Nepal
-              &amp; He, SFSU)
-            </li>
-            <li>
-              Published (Springer LNEE, ERCICA 2023): &ldquo;Detection of
-              Malaria in Blood Cells Using Convolution Neural Network&rdquo;{" "}
-              <a
-                className="text-blue-600 dark:text-blue-400 underline"
-                href="https://doi.org/10.1007/978-981-99-7622-5_19"
-                target="_blank"
-                rel="noreferrer"
-              >
-                doi.org/10.1007/978-981-99-7622-5_19
-              </a>
-            </li>
-            <li>Presentation: BBSW 2025 (TCR gene feature selection)</li>
-          </ul>
-        </div>
       </div>
     </section>
   );

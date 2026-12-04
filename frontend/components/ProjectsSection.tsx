@@ -16,6 +16,11 @@ export default function ProjectsSection() {
       projects: [
         {
           title: "TCGA Survival Service",
+          details: [
+            "Cox PH on clinical covariates: held-out C-index 0.791 across five 70/30 splits",
+          "Honest null: the thesis gene signature adds nothing (mean Delta C-index -0.0051)",
+          "Conditional-IPCW conformal bounds: 91.21% coverage at 90% nominal, 96.27% at 95%",
+          ],
           headline: "C-index 0.791 · 91.21% conformal coverage · Honest null on gene lift",
           description:
             "TCGA-BRCA survival prediction service (FastAPI + R): Cox PH on clinical covariates with held-out C-index 0.791 across five 70/30 splits, served live with conditional-IPCW conformal lower predictive bounds (91.21% coverage at 90% nominal). The honest headline is a null: the thesis gene signature adds nothing over clinical covariates (mean Delta C-index -0.0051).",
@@ -33,6 +38,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Multi-Omic Feature Selection & permgrouplasso R Package",
+          details: [
+            "TCGA-BRCA (n=737): held-out AUC 0.948, 120.8 features on average, Jaccard stability 0.707",
+          "Found and fixed a real bug: thesis-era SKAT weights were invalid for continuous data, replaced with Wald-z weights",
+          "permgrouplasso R package: consensus groups, shrunk adaptive weights, stability selection",
+          ],
           headline: "AUC 0.948 · Jaccard 0.707 · ESR1/PGR/FOXA1/GATA3 in 5/5 splits",
           description:
             "M.S. thesis: permutation-assisted group lasso for multi-modal feature selection on TCGA-BRCA (n=737, RNA-seq + methylation). Held-out AUC 0.948, Jaccard selection stability 0.707, recovering ESR1/PGR/FOXA1/GATA3 in all 5 splits. Ships with the permgrouplasso R package (testthat tests, vignettes). First-author manuscript in preparation with Dr. Tao He.",
@@ -50,6 +60,11 @@ export default function ProjectsSection() {
         },
         {
           title: "PPICT: Clinical Trial Covariate Adjustment",
+          details: [
+            "Held Type I error at alpha 0.05 across 8 scenarios (400 Monte Carlo replicates each)",
+          "28.3% variance reduction in the good-score scenario",
+          "The L1 lasso adjustment failed the same test (0.0875) and is reported as such",
+          ],
           headline: "Type I error held at 0.05 · 28.3% variance reduction",
           description:
             "Prediction-powered covariate adjustment for randomized clinical trials, with a prognostic score built by permutation-assisted group lasso. The tuned estimator held Type I error at alpha 0.05 across 8 scenarios (400 Monte Carlo replicates each), with 28.3% variance reduction in the good-score scenario.",
@@ -72,6 +87,11 @@ export default function ProjectsSection() {
       projects: [
         {
           title: "Causal Attribution & Uplift Audit (Cross-Fitted DML)",
+          details: [
+            "Hillstrom randomized experiment (64,000 customers): +0.50pp conversion (95% CI 0.35 to 0.64), +$0.60 spend per customer",
+          "E-value 3.14; placebo and pseudo-outcome refutations near zero",
+          "Uplift targeting no better than random, reported as a null",
+          ],
           headline: "+0.50pp conversion · Uplift no better than random (null)",
           description:
             "Cross-fitted double ML on the Hillstrom randomized email experiment (64,000 customers), validated against the ITT benchmark: +0.50pp conversion (95% CI 0.35 to 0.64). E-value 3.14, placebo and pseudo-outcome refutations near zero, and uplift targeting no better than random, reported as a null.",
@@ -88,6 +108,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Experimentation & SRM Sensitivity Audit",
+          details: [
+            "Cookie Cats (90,189 players): day-7 retention -0.82pp (p = 0.002), bootstrap-confirmed",
+          "Power analysis: MDE 0.73pp, power 0.89; engagement guardrail showed no compensating gain",
+          "SRM flagged the uneven arm split; IPW sensitivity left the estimate unchanged; memo: do not ship",
+          ],
           headline: "Day-7 retention -0.82pp · Do not ship",
           description:
             "Randomized A/B test analysis (Cookie Cats, 90,189 players): the gate at level 40 vs 30 cut day-7 retention by 0.82pp (p = 0.002, bootstrap-confirmed). Power analysis (MDE 0.73pp, power 0.89), a pre-declared engagement guardrail, SRM check, and IPW sensitivity all supported the memo: do not ship.",
@@ -104,6 +129,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Double Machine Learning for a Causal Effect",
+          details: [
+            "401(k) eligibility on household wealth: DML landed closest to the true $8,000 effect",
+          "Naive OLS overestimated it nearly eightfold",
+          "Compared naive OLS, OLS with controls, propensity-score matching, and cross-fitted DML",
+          ],
           headline: "DML closest to the true $8,000 effect",
           description:
             "Estimating the causal effect of 401(k) eligibility on household wealth with naive OLS, OLS with controls, propensity-score matching, and double machine learning with cross-fitting, each with honest 95% confidence intervals. DML landed closest to the true $8,000 effect; naive OLS overestimated it nearly eightfold.",
@@ -125,6 +155,11 @@ export default function ProjectsSection() {
       projects: [
         {
           title: "E-Commerce Data Warehouse & Cohort Retention",
+          details: [
+            "dbt + DuckDB warehouse: 99,441 Olist orders, 8 source tables, 36 data tests, enforced contracts, CI",
+          "Only 3.12% of 96,096 customers ever reordered; month-1 retention 0.48%",
+          "Late first delivery repeated at 2.54% vs 3.13% on-time; review score was nearly flat",
+          ],
           headline: "99,441 orders · 36 dbt tests · 3.12% repeat rate",
           description:
             "dbt + DuckDB star-schema warehouse over 99,441 Olist orders (8 source tables, 36 data tests, enforced contracts, CI). Cohort retention in SQL with window functions found only 3.12% of 96,096 customers ever reordered; month-1 retention 0.48%.",
@@ -137,6 +172,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Goal Difference: Top-5 Leagues Match Prediction",
+          details: [
+            "Daily 06:00 PT refresh, refit per league, 10,000-run Monte Carlo season simulation",
+          "Walk-forward validation: ensemble beats the naive baseline in all 5 leagues on log-loss, Brier, and accuracy",
+          "Per-player anytime-scorer probabilities (1,272 scorer rows)",
+          ],
           headline: "Beats naive baseline in all 5 leagues · Daily 06:00 PT refresh",
           description:
             "Dixon-Coles Poisson plus ordinal logit log-pool for Europe top-5 leagues, refit daily with a verified walk-forward scorecard beating the naive baseline on log-loss, Brier score, and accuracy in all 5 leagues.",
@@ -154,6 +194,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Kalshi Backtest Lab",
+          details: [
+            "130M trades across 6,400 markets, exported to BigQuery",
+          "DSR-validated signals with zero lookahead bias",
+          "Experiment tracking: SQLite run log, prompt hashes, DVC data versioning",
+          ],
           headline: "130M trades · 6,400 markets · DSR-validated signals",
           description:
             "Market data pipeline and statistically rigorous backtesting of Kalshi BTC prediction-market strategies: 130M trades across 6,400 markets, exported to BigQuery, with DSR-validated signals and zero lookahead bias. Experiment tracking via SQLite run log, prompt hashes, and DVC data versioning.",
@@ -170,6 +215,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Can an LLM Replace Human Annotators?",
+          details: [
+            "248 biomedical abstracts: 96.0% accuracy (95% CI 92.7 to 97.8), Cohen's kappa 0.946",
+          "$0.21 per 1,000 annotations vs about $250 per 1,000 for human labeling",
+          "McNemar's test found no detectable difference vs a TF-IDF + logistic baseline (p = 0.508)",
+          ],
           headline: "96.0% accuracy · Kappa 0.946 · $0.21 per 1,000",
           description:
             "I had Gemini classify 248 biomedical abstracts and scored it like a real reliability study: 96.0% accuracy (95% CI 92.7 to 97.8), Cohen's kappa 0.946, well-calibrated confidence, at $0.21 per 1,000 annotations. The honest verdict: reliable for coarse triage, not for final labels.",
@@ -187,6 +237,11 @@ export default function ProjectsSection() {
         },
         {
           title: "RAG Evaluation Lab",
+          details: [
+            "2x2x2 factorial over 579 PubMed abstracts, 40 questions, fully within-subjects",
+          "Retrieval near ceiling in all conditions (recall@k 0.850 to 0.975)",
+          "Query rewriting hurt recall by about 6 points; answer faithfulness 0.993",
+          ],
           headline: "Honest null: no factor significant · Query rewriting hurt recall",
           description:
             "I ran RAG evaluation like a real experiment: a 2x2x2 factorial design (chunk size x top-k x query rewriting) over a PubMed corpus with 40 test questions, analyzed with ANOVA and effect sizes. The honest result was a null: no factor reached significance, retrieval sat near ceiling in all conditions, and query rewriting slightly hurt recall.",
@@ -209,6 +264,11 @@ export default function ProjectsSection() {
       projects: [
         {
           title: "Synthetic Data Tradeoffs",
+          details: [
+            "Gaussian copula nearly matched training on real data (random forest AUC 0.982 vs 0.985)",
+          "LLM row synthesis lost more signal",
+          "Membership-inference attacks stayed near chance for both",
+          ],
           headline: "Copula AUC 0.982 vs 0.985 on real data",
           description:
             "I compared a from-scratch Gaussian copula against LLM row synthesis on the breast cancer dataset across fidelity, utility, and privacy. The copula nearly matched training on real data (random forest AUC 0.982 vs 0.985) while the LLM rows lost more signal; membership-inference attacks stayed near chance for both.",
@@ -226,6 +286,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Honest Confidence Sets for LLM Answers",
+          details: [
+            "416 MMLU questions: split conformal sets covered the truth 96.2% of the time at 90% nominal on 208 held-out questions",
+          "Mean set size under 3 of 4 options",
+          "Naive thresholded probabilities covered only 50.5%",
+          ],
           headline: "96.2% coverage at 90% nominal · Mean set size under 3",
           description:
             "I had a small open language model answer 416 MMLU questions and wrapped its outputs in split conformal prediction sets with a mathematical coverage guarantee. On 208 held-out questions the sets covered the truth 96.2% of the time at 90% nominal, with a mean set size under 3 of 4 options. The model's raw probabilities, thresholded naively, covered only 50.5%.",
@@ -242,6 +307,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Stroke Prediction",
+          details: [
+            "5,110 patient records, eight models, four preprocessing scenarios",
+          "Plain logistic regression won on AUC (0.842) and calibration",
+          "Default 0.5 threshold catches almost no strokes (recall 0.02); 0.125 gives the best trade-off",
+          ],
           headline: "Logistic AUC 0.842 · Best calibration",
           description:
             "I compared eight models on 5,110 patient records across four preprocessing scenarios, then asked what the bake-off missed: the plain logistic regression won on both AUC (0.842) and calibration, the default 0.5 threshold catches almost no strokes (recall 0.02) while 0.125 gives the best trade-off, and age dominates the predictions.",
@@ -259,6 +329,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Premier League Match Prediction",
+          details: [
+            "Three seasons (1,130 matches): rolling form, venue splits, travel fatigue features",
+          "Signal holds across seasons and beats always-home",
+          "Travel fatigue features add noise: dropping them helps",
+          ],
           headline: "Signal holds across seasons · Beats always-home",
           description:
             "I engineered rolling form, venue splits, and travel fatigue features from three seasons (1,130 matches) and compared logistic, Poisson, XGBoost, and LightGBM models. A follow-up stress test showed the signal holds across seasons and beats always-home 0.51 to 0.43, but the travel fatigue features add noise: dropping them helps.",
@@ -278,6 +353,11 @@ export default function ProjectsSection() {
         },
         {
           title: "Lasso Simulation Study",
+          details: [
+            "Grid over sample sizes, dimensions, signal strengths, and correlations, 100 replications per setting",
+          "Strongest setting: lambda.1se cuts FPR to 0.021 vs 0.109 and lifts exact recovery to 20% vs 1%",
+          "Diabetes set: lambda.1se keeps 4 predictors, selected in over 94% of bootstraps",
+          ],
           headline: "1se rule keeps predictors in over 94% of bootstraps",
           description:
             "I ran a lasso variable-selection simulation over sample sizes, dimensions, signal strengths, and correlations with 100 replications per setting, comparing min-lambda and 1se tuning. A real-data follow-up on the diabetes set confirmed the pattern: the 1se rule keeps exactly the predictors both rules select in over 94% of bootstraps.",
@@ -294,6 +374,11 @@ export default function ProjectsSection() {
       projects: [
         {
           title: "Malaria Cell Classifier",
+          details: [
+            "NIH malaria cell set (27,558 images): 93.2% accuracy, AUC 0.958",
+          "In-browser demo with test-time augmentation and a confidence interval per prediction",
+          "Honesty note: full-set metrics, an upper bound, since no train/test split is recorded",
+          ],
           headline: "93.2% accuracy · AUC 0.958",
           description:
             "I compared two CNNs on the NIH malaria cell-image set and kept the better one: 93.2% accuracy (95% CI 92.9 to 93.5), AUC 0.958. The demo runs the model in your browser with test-time augmentation, so every prediction comes with a confidence interval.",
@@ -312,6 +397,11 @@ export default function ProjectsSection() {
         },
         {
           title: "COVID CT Infection Map",
+          details: [
+            "Classical pipeline: Hounsfield Unit thresholding plus ITK morphology, not deep learning",
+          "Validated against radiologist annotations: Dice 0.71, IoU 0.55",
+          "Per-image processing cut from 5 min to 2 min",
+          ],
           headline: "Interpretable segmentation · Wilson 95% intervals",
           description:
             "I rebuilt this CT project as an interpretable segmentation pipeline and fixed a real bug: the original divided by the wrong denominator and reported infection over 100%. The demo shows per-slice infection maps with Wilson 95% intervals on a real COVID-positive scan.",
@@ -330,6 +420,11 @@ export default function ProjectsSection() {
         },
         {
           title: "ECG Arrhythmia Classifier",
+          details: [
+            "MIT-BIH (109,446 beats): CNN 98.7% 5-class on a random 70/30 split",
+          "Grouped cross-validation by patient record: 87.0%, showing how patient leakage inflates results",
+          "In-browser demo with temperature-scaled confidence",
+          ],
           headline: "98.8% shipped split · 87.0% grouped CV, leakage shown",
           description:
             "I evaluated an ECG arrhythmia network honestly: 98.8% accuracy on the shipped split, but 87.0% under grouped cross-validation by patient record, which shows how patient leakage inflates results. The demo classifies a heartbeat in your browser with temperature-scaled confidence.",
@@ -383,6 +478,16 @@ export default function ProjectsSection() {
         <CardDescription className="text-gray-600 dark:text-gray-400 leading-relaxed font-work-sans">
           {project.description}
         </CardDescription>
+        {project.details && (
+          <ul className="mt-4 space-y-2 text-gray-700 dark:text-gray-300 leading-relaxed font-work-sans text-sm">
+            {project.details.map((detail: string) => (
+              <li key={detail} className="flex gap-2">
+                <span aria-hidden="true">•</span>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </CardHeader>
 
       <CardContent className="flex-1 flex flex-col">
