@@ -47,6 +47,27 @@ export default function HeroSection({ scrollToSection }: HeroSectionProps) {
           </h2>
         </div>
 
+        <div className="flex flex-wrap justify-center gap-3 mt-8 mb-8">
+          {[
+            "4.0 M.S. GPA, SFSU",
+            "First-Author Multi-Omics Paper (in preparation) + R Package",
+            "Springer Co-Author (ERCICA)",
+            "Live Clinical & Data Systems",
+          ].map((proof) => (
+            <span
+              key={proof}
+              className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 text-sm font-medium rounded-full shadow-sm"
+            >
+              {proof}
+            </span>
+          ))}
+        </div>
+
+        <p className="text-base text-gray-600 dark:text-gray-400 font-work-sans">
+          Open to Biostatistician, Data Scientist &amp; Applied ML roles ·
+          San Francisco / Remote
+        </p>
+
         <div className="flex flex-col sm:flex-row gap-6 justify-center mt-12">
           <Button
             size="lg"

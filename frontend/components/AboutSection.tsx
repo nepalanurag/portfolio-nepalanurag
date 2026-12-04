@@ -128,6 +128,42 @@ export default function AboutSection() {
                 ))}
               </div>
             </div>
+
+            {/* How I Work */}
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-4 text-lg">
+                How I Work
+              </h4>
+              <div className="grid sm:grid-cols-3 gap-4">
+                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                  <p className="font-semibold text-gray-900 dark:text-white mb-2">
+                    Statistical Rigor
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Decoy-rate calibration, conformal coverage, SRM and
+                    sensitivity checks.
+                  </p>
+                </div>
+                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                  <p className="font-semibold text-gray-900 dark:text-white mb-2">
+                    Honest Evaluation
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Pre-registered designs, reporting null results: TCGA
+                    survival gene lift, RAG query rewriting, Hillstrom uplift.
+                  </p>
+                </div>
+                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                  <p className="font-semibold text-gray-900 dark:text-white mb-2">
+                    Production Delivery
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    FastAPI, Docker, dbt/DuckDB, R packages, GitHub Actions
+                    CI.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

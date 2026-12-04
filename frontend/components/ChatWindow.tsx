@@ -23,9 +23,17 @@ const ChatWindow: React.FC = () => {
     }
   }, []);
 
-  const sendMessage = async () => {
-    if (!input.trim()) return;
-    const userMsg: Message = { sender: "user", text: input };
+  const starterPrompts = [
+    "Summarize Anurag's biostatistics & clinical ML background",
+    "Walk me through the TCGA survival service & conformal bounds",
+    "What's his experience with SQL, dbt, and A/B testing?",
+    "Tell me about a time his results contradicted his hypothesis",
+  ];
+
+  const sendMessage = async (promptText?: string) => {
+    const text = (promptText ?? input).trim();
+    if (!text) return;
+    const userMsg: Message = { sender: "user", text };
     setMessages((msgs) => [...msgs, userMsg]);
     setInput("");
     setLoading(true);
@@ -35,7 +43,7 @@ const ChatWindow: React.FC = () => {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: input }),
+          body: JSON.stringify({ message: text }),
         }
       );
       const data = await res.json();
@@ -274,6 +282,29 @@ const ChatWindow: React.FC = () => {
             portfolio. What would you like to know?
           </div>
         )}
+        {messages.length === 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "12px 0" }}>
+            {starterPrompts.map((prompt) => (
+              <button
+                key={prompt}
+                onClick={() => sendMessage(prompt)}
+                disabled={loading}
+                style={{
+                  background: "#232b3a",
+                  color: "#b3c6e0",
+                  border: "1px solid #2e3a4d",
+                  borderRadius: 16,
+                  padding: "8px 12px",
+                  fontSize: 13,
+                  cursor: "pointer",
+                  textAlign: "left",
+                }}
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+        )}
         {messages.map((msg, i) => (
           <div
             key={i}
@@ -335,7 +366,7 @@ const ChatWindow: React.FC = () => {
           className="chat-input"
         />
         <button
-          onClick={sendMessage}
+          onClick={() => sendMessage()}
           disabled={loading || !input.trim()}
           style={{
             padding: "0 18px",

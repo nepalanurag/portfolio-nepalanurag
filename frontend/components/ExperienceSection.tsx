@@ -17,6 +17,44 @@ export default function ExperienceSection() {
           </p>
         </div>
 
+        <div className="max-w-5xl mx-auto mb-10">
+          <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow duration-300 w-full">
+            <CardHeader>
+              <CardTitle className="flex items-center space-x-4">
+                <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                  <BookOpen className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white font-inter">
+                    Research Collaborator, Dept. of Mathematics, SFSU
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-400 font-work-sans">
+                    San Francisco State University
+                  </p>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">
+                    Jun 2026 – Present
+                  </p>
+                </div>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed font-work-sans">
+                Multi-omic feature selection and TCGA-BRCA validation for the
+                permutation-assisted group lasso manuscript, with the{" "}
+                <a
+                  className="text-blue-600 dark:text-blue-400 underline"
+                  href="https://github.com/nepalanurag/thesis-findings"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  thesis-findings
+                </a>{" "}
+                repo and the permgrouplasso R package.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Experience Card */}
           <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow duration-300 w-full">
@@ -142,6 +180,32 @@ export default function ExperienceSection() {
               })()}
             </CardContent>
           </Card>
+        </div>
+
+        <div className="max-w-5xl mx-auto mt-12">
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 font-inter">
+            Publications &amp; Presentations
+          </h3>
+          <ul className="space-y-4 text-gray-700 dark:text-gray-300 font-work-sans">
+            <li>
+              Manuscript in preparation: &ldquo;Stable Multi-Omic Feature
+              Selection via Permutation-Assisted Group Lasso&rdquo; (Nepal
+              &amp; He, SFSU)
+            </li>
+            <li>
+              Published (Springer LNEE, ERCICA 2023): &ldquo;Detection of
+              Malaria in Blood Cells Using Convolution Neural Network&rdquo;{" "}
+              <a
+                className="text-blue-600 dark:text-blue-400 underline"
+                href="https://doi.org/10.1007/978-981-99-7622-5_19"
+                target="_blank"
+                rel="noreferrer"
+              >
+                doi.org/10.1007/978-981-99-7622-5_19
+              </a>
+            </li>
+            <li>Presentation: BBSW 2025 (TCR gene feature selection)</li>
+          </ul>
         </div>
       </div>
     </section>
